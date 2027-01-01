@@ -1,21 +1,12 @@
 # Patria Account
 
-A responsive account-management portal for Patria Mail, inspired by the organization and navigation patterns of Google Account.
+Google Account-inspired account management dashboard for Patria.
 
-## Current connection
-- API: `https://patria-mail.mirpurentertainmentnetwork.workers.dev`
-- Mail domain: `patriabd.top`
-- Registration and sign-in use the Patria Mail Worker API.
-- Authentication token is stored in browser localStorage.
+- Sign-in and registration are handled by the separate `pmbsiam/patria-logreg` project.
+- Login: https://login.patriabd.top
+- Account dashboard: https://account.patriabd.top
+- Mailbox domain: `@patriabd.top`
+- Auth API: https://patria-mail.mirpurentertainmentnetwork.workers.dev
+- Successful login passes a bearer token in the URL fragment; the dashboard stores the signed-in account and provides an account picker for switching/additional accounts.
 
-## Run locally
-Serve this folder with any static web server, for example:
-```bash
-npx serve .
-```
-
-## Deploy
-Deploy as a static site and map `account.patriabd.top` to the deployment. Configure the Patria Mail Worker CORS allowlist to include the exact account-site origin.
-
-## Implementation status
-The dashboard, responsive navigation, registration, sign-in, sign-out, and local profile/preferences interactions are implemented. Profile fields and privacy preferences currently persist in the browser only. Family, billing, saved-password vault, linked-app OAuth, agent grants, two-step verification, device/session management, account export/deletion, and server-side profile/password updates require additional authenticated backend endpoints and database tables; the UI deliberately does not pretend these are active.
+The core account creation, mailbox assignment, sign-in, sign-out and account-picker flow is connected to the Patria Mail Worker. Additional account services such as family groups, payments, password vault and agent grants require their own backend services and are not represented as active functionality.
